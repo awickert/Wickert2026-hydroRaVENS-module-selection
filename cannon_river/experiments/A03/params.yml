@@ -1,0 +1,160 @@
+# A03: A02 + snow_insulation_k active. Tests whether snowpack insulation of the
+# soil surface from freezing explains the residual high PDD in A02 (7.86 mm/°C/day).
+#
+# snow_insulation_k: T_eff = T · exp(-k · SWE). At k=0.06 mm⁻¹, a 50 mm
+# snowpack (typical Cannon River mid-winter) suppresses >95% of surface
+# thermal forcing. Z-series experiments on the 1991-2011 record converged
+# to 0.10–0.15 mm⁻¹, with Z03 hitting the old ceiling of 0.5 mm⁻¹.
+# Upper bound set to 1.0 mm⁻¹: above this the effect is fully saturated
+# under any realistic snowpack. Initial value from LISFLOOD (0.057 mm⁻¹).
+#
+# All other settings identical to A02. k = 9 free parameters.
+
+modules:
+  snowpack:          true
+  frozen_ground:     true
+  rain_on_snow:      true
+  direct_runoff:     false
+  dtr_fgi_decay:     true
+  et_water_stress:   false
+  et_reservoir_draw: true
+
+dakota:
+  ego_initial_samples:       300
+  ego_seed:                  12345
+  ps_max_evaluations:        200
+  ps_convergence_tolerance:  1.0e-4
+  evaluation_concurrency:    4
+
+driver:
+  config_template:       'cannon_config_1893_2024.yml'
+  metric:                'KGE_logKGE'
+  spin_up_cycles:        1
+  routing_N:             2
+  n_reservoirs:          3
+  reservoir_order:       ['soil', 'intermediate', 'deep']
+  decade_start:          null
+  decade_end:            null
+  enforce_water_balance: 'global'
+
+parameters:
+
+  log__t_recession_soil:
+    description: "log10 soil-zone recession time scale [days]"
+    lower:   1.0
+    upper:   4.5
+    initial: 2.8265625
+    fixed:   2.8265625
+    active:  true
+
+  log__t_recession_intermediate:
+    description: "log10 intermediate recession time scale [days]"
+    lower:   1.0
+    upper:   4.5
+    initial: 1.352880658
+    fixed:   1.352880658
+    active:  true
+
+  log__t_recession_deep:
+    description: "log10 deep groundwater recession time scale [days]"
+    lower:   3.5
+    upper:   5.0
+    initial: 4.706558642
+    fixed:   4.706558642
+    active:  true
+
+  f_exfiltration_soil:
+    description: "fraction of soil-zone drainage to stream (remainder recharges intermediate)"
+    lower:   0.01
+    upper:   0.99
+    initial: 0.5525792181
+    fixed:   0.5525792181
+    active:  true
+
+  f_exfiltration_intermediate:
+    description: "fraction of intermediate drainage to stream (remainder recharges deep)"
+    lower:   0.01
+    upper:   0.99
+    initial: 0.4462277092
+    fixed:   0.4462277092
+    active:  true
+
+  PDD_melt_factor:
+    description: "degree-day snowmelt rate [mm SWE / degC / day]"
+    lower:   0.1
+    upper:   10.0
+    initial: 5.090740741
+    fixed:   5.090740741
+    active:  true
+
+  recession_b_soil:
+    description: "power-law recession exponent for soil zone [dimensionless]"
+    lower:   1.5
+    upper:   6.0
+    initial: 4.649884259
+    fixed:   4.649884259
+    active:  true
+
+  recession_b_intermediate:
+    description: "intermediate recession exponent fixed at 2.203 (Brutsaert-Nieber lower envelope)"
+    lower:   1.0
+    upper:   6.0
+    initial: 2.203
+    fixed:   2.203
+    active:  false
+
+  log__fdd_threshold:
+    description: "log10 frozen-ground-index threshold [degC·day]; blocks infiltration when exceeded"
+    lower:   0.0
+    upper:   3.0
+    initial: 2.502
+    fixed:   2.502
+    active:  true
+
+  snow_insulation_k:
+    description: "snow insulation decay constant [mm⁻¹ SWE]; T_eff = T·exp(-k·SWE); saturates ~0.06 for 50mm snowpack"
+    lower:   0.0
+    upper:   1.0
+    initial: 0.057
+    fixed:   0.0
+    active:  true
+
+  et_scale:
+    description: "global ET multiplier — inactive (water balance enforced globally)"
+    lower:   0.5
+    upper:   2.0
+    initial: 1.0
+    fixed:   1.0
+    active:  false
+
+  et_alpha:
+    description: "ET partition fraction — fixed at 1.0 (all ET from soil)"
+    lower:   0.01
+    upper:   0.99
+    initial: 1.0
+    fixed:   1.0
+    active:  false
+
+  f_direct_runoff:
+    description: "fast-bypass fraction of daily recharge — inactive"
+    lower:   0.0
+    upper:   0.5
+    initial: 0.05
+    fixed:   0.0
+    active:  false
+
+  baseflow_Q:
+    description: "constant regional groundwater import [mm/day] — inactive"
+    lower:   0.0
+    upper:   0.5
+    initial: 0.0
+    fixed:   0.0
+    active:  false
+
+  log__routing_K:
+    description: "log10 Nash-cascade storage time constant [days] — inactive"
+    lower:   -1.0
+    upper:    1.0
+    initial:  0.0
+    fixed:    0.0
+    active:  false
