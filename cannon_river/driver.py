@@ -62,7 +62,7 @@ _hs        = HydrographSeparation(_Q_spec, n_reservoirs=len(RESERVOIR_ORDER),
 _hs.fit()
 INITIAL_STATES = {'reservoirs': _hs.get_initial_conditions()['H0']}
 
-PENALTY = 2.0
+PENALTY = 10.0
 
 params, results = di.read_parameters_file()
 
