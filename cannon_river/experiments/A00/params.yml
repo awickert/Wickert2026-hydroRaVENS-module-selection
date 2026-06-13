@@ -39,7 +39,7 @@ driver:
 
 parameters:
 
-  log__t_efold_soil:
+  log__t_recession_soil:
     description: "log10 soil-zone e-folding time [days]"
     lower:   1.0
     upper:   4.5
@@ -47,7 +47,7 @@ parameters:
     fixed:   2.8265625
     active:  true
 
-  log__t_efold_intermediate:
+  log__t_recession_intermediate:
     description: "log10 intermediate e-folding time [days]"
     lower:   1.0
     upper:   4.5
@@ -55,7 +55,7 @@ parameters:
     fixed:   1.352880658
     active:  true
 
-  log__t_efold_deep:
+  log__t_recession_deep:
     description: "log10 deep groundwater e-folding time [days]"
     lower:   3.5
     upper:   5.0

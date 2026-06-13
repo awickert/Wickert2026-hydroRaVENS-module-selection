@@ -27,7 +27,7 @@ general:
   et_alpha: 1.0      # all ET from soil reservoir (first); overridden by driver
 
 reservoirs:
-  e_folding_residence_times__days:
+  recession_timescales__days:
     - 200      # soil zone            (placeholder; overridden by driver)
     - 3650     # intermediate         (placeholder; overridden by driver)
     - 100000   # deep gw              (placeholder; overridden by driver)

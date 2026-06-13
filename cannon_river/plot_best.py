@@ -220,7 +220,7 @@ def run_model(row):
     rec_exp, rec_k = _recession_exponents(row)
     return run_and_score(
         CFG_TEMPLATE,
-        t_efold                = [10 ** _get(row, f'log__t_efold_{l}')
+        t_recession                = [10 ** _get(row, f'log__t_recession_{l}')
                                    for l in RESERVOIR_ORDER],
         f_to_discharge         = [_get(row, f'f_exfiltration_{l}')
                                    for l in RESERVOIR_ORDER[:-1]],
@@ -299,7 +299,7 @@ def make_plot(result, params_row, save_path):
 
     tau_parts = []
     for label in RESERVOIR_ORDER:
-        val = 10 ** _get(params_row, f'log__t_efold_{label}')
+        val = 10 ** _get(params_row, f'log__t_recession_{label}')
         lbl = _RES_LABEL.get(label, label)
         fmt = '.1f' if val < 10 else '.0f'
         tau_parts.append(f'$\\tau_{{{lbl}}}$ = {val:{fmt}} d')
@@ -446,9 +446,9 @@ if __name__ == '__main__':
     print(f'  metric           = {METRIC}')
     print(f'  reservoir_order  = {RESERVOIR_ORDER}')
     for label in RESERVOIR_ORDER:
-        val = 10 ** _get(best, f'log__t_efold_{label}')
+        val = 10 ** _get(best, f'log__t_recession_{label}')
         lbl = _RES_LABEL.get(label, label)
-        print(f'  t_efold_{lbl:<8} = {val:.1f} days')
+        print(f'  t_recession_{lbl:<8} = {val:.1f} days')
     for label in RESERVOIR_ORDER[:-1]:
         val = _get(best, f'f_exfiltration_{label}')
         lbl = _RES_LABEL.get(label, label)
