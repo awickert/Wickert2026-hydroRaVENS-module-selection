@@ -1,0 +1,23 @@
+# Dakota ephemeral outputs
+dakota.dat
+dakota.out
+dakota.rst
+fort.13
+LHS_*.out
+out/
+
+# Run archives contain full Dakota evaluations — large, tracked separately
+runs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Vim
+*.swp
+*.swo
+
+# IDE
+.idea/
+.vscode/
