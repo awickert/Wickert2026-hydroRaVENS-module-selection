@@ -9,7 +9,7 @@ GHCN-Daily stations via the GRASS GIS addon pipeline (`v.in.ghcn` →
 
 This repository determines which process modules should be active in
 hydroRaVENS for Cannon River calibrations.  The selected module set is then
-used to configure **decadal calibration runs** (`Wickert2026-hydroRaVENS-decadal`),
+used to configure **decadal calibration runs** (`Wickert2026-hydroRaVENS-decadal-optimization`),
 which are the primary scientific output: testing whether hydrological parameters
 (recession time scales, melt factors, exfiltration fractions) shift over
 multi-decadal periods in response to land-use change and agricultural tile
@@ -126,7 +126,7 @@ cannon_river/
 ├── archive_run.sh                archives completed run to runs/<name>/
 ├── run.sh                        single-experiment entry point
 └── experiments/
-    ├── A00/   Z07D structure, extended 1893–2024 record, no frozen ground (k=7)
+    ├── A00/   Z07D structure, extended 1893–2024 record, no frozen ground (k=7)  ⚠ best_fit.png cannot be regenerated: A00 predates the t_efold→t_recession rename and plot_best.py now expects the new column names
     ├── A01/   2-reservoir (soil→deep), extended record (k=5) — failed
     ├── A02/   Z07D + frozen_ground (k=8) — best model
     └── A03/   A02 + snow_insulation_k (k=9) — rejected
